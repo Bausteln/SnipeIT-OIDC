@@ -60,7 +60,9 @@
               <td>{{ $group->last_seen_at ? $group->last_seen_at->diffForHumans() : '—' }}</td>
               <td>
                 @if ($group->snipeGroup)
-                  <a href="{{ url('/groups/'.$group->snipeGroup->id.'/edit') }}">
+                  {{-- Snipe-IT's group editor lives under the `admin` prefix;
+                       use its route name so the URL stays correct. --}}
+                  <a href="{{ route('groups.edit', $group->snipeGroup->id) }}">
                     {{ $group->snipeGroup->name }} — set permissions
                   </a>
                 @else
