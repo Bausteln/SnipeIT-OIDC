@@ -144,6 +144,16 @@ login-button approach:
 @include('oidc::admin-nav-link')
 ```
 
+**Admin Settings tile.** The documented Docker image adds an **OIDC Groups** tile
+to Snipe-IT's *Admin Settings* grid automatically (next to SAML / LDAP / Google).
+For manual installs, either add `@include('oidc::admin-settings-tile')` to
+`resources/views/settings/index.blade.php`, or run the idempotent patcher once
+from the Snipe-IT root:
+
+```bash
+php packages/snipeit-oidc/examples/patch-settings-index.php
+```
+
 ---
 
 ## IdP recipes

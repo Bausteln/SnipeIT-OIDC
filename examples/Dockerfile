@@ -40,4 +40,10 @@ RUN sed -i '0,/<\/form>/{s|</form>|</form>\n        @include('"'"'oidc::login-bu
  && grep -q "oidc::login-button" resources/views/auth/login.blade.php \
         || (echo "ERROR: login.blade.php patch did not apply — check Snipe-IT version" && exit 1)
 
+# Add the "OIDC Groups" tile to the Admin Settings grid (next to SAML/LDAP/Google).
+# Idempotent; fails the build if Snipe-IT's settings layout changed.
+RUN php packages/snipeit-oidc/examples/patch-settings-index.php \
+ && grep -q "oidc::admin-settings-tile" resources/views/settings/index.blade.php \
+        || (echo "ERROR: settings tile patch did not apply — check Snipe-IT version" && exit 1)
+
 RUN chown -R www-data:www-data packages/snipeit-oidc
